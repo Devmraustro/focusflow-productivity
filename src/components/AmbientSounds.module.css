@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer; transition: all var(--transition); }
+.button:hover { background: var(--surface-2); color: var(--text); }
+.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.icon { display: flex; align-items: center; justify-content: center; }
+.label { text-align: center; }
