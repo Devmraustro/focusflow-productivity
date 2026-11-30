@@ -9,6 +9,9 @@ export interface Settings {
   theme: Theme;
   autoStartBreaks: boolean;
   autoStartPomodoros: boolean;
+  keyboardShortcutsEnabled: boolean;
+  deepFocusMode: boolean;
+  ambientSound: "none" | "rain" | "ocean" | "cafe" | "forest" | "fire";
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -20,4 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
   autoStartBreaks: false,
   autoStartPomodoros: false,
+  keyboardShortcutsEnabled: true,
+  deepFocusMode: false,
+  ambientSound: "none",
 };

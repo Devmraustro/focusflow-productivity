@@ -9,6 +9,20 @@ export type TaskCategory =
   | "business"
   | "health";
 
+export interface Subtask {
+  id: string;
+  title: string;
+  done: boolean;
+}
+
+export type RecurringPattern = "none" | "daily" | "weekly" | "monthly";
+
+export interface RecurringConfig {
+  pattern: RecurringPattern;
+  daysOfWeek?: number[];
+  dayOfMonth?: number;
+}
+
 export interface Task {
   id: string;
   title: string;
@@ -21,6 +35,9 @@ export interface Task {
   completedPomodoros: number;
   createdAt: string;
   completedAt?: string;
+  subtasks: Subtask[];
+  recurring?: RecurringConfig;
+  actualMinutesSpent?: number;
 }
 
 export interface TaskDraft {
@@ -30,4 +47,6 @@ export interface TaskDraft {
   priority: TaskPriority;
   dueDate?: string;
   estimatedPomodoros: number;
+  subtasks?: { title: string }[];
+  recurring?: RecurringConfig;
 }

@@ -5,6 +5,20 @@ export interface DailyGoal {
   targetCompletedTasks: number;
 }
 
+export interface WeeklyGoal {
+  id: string;
+  weekStart: string;
+  targetFocusMinutes: number;
+  targetCompletedTasks: number;
+}
+
+export interface MonthlyGoal {
+  id: string;
+  monthKey: string;
+  targetFocusMinutes: number;
+  targetCompletedTasks: number;
+}
+
 export interface DailyGoalDraft {
   date: string;
   targetFocusMinutes: number;
