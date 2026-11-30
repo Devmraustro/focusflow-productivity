@@ -1,0 +1,45 @@
+.content { padding: 24px 28px; display: flex; flex-direction: column; flex: 1; }
+.layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.timerCard { padding: 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.modeRow { display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 999px; gap: 2px; }
+.modeChip { padding: 7px 14px; border-radius: 999px; border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: background var(--transition), color var(--transition); }
+.modeChip:hover:not(:disabled) { color: var(--text); }
+.modeChip:disabled { opacity: 0.5; cursor: not-allowed; }
+.modeActive.focus { background: var(--accent); color: white; }
+.modeActive.break { background: var(--success); color: white; }
+.modeActive.longBreak { background: var(--warning); color: white; }
+.dial { position: relative; width: 280px; height: 280px; }
+.dialSvg { width: 100%; height: 100%; }
+.dialProgress { transition: stroke-dashoffset 240ms linear; }
+.dialText { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.remaining { margin: 0; font-size: 56px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; color: var(--text); line-height: 1; }
+.total { margin: 0; font-size: 13px; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.controls { display: flex; align-items: center; gap: 10px; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.sectionTitle { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.taskHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.taskHeader .sectionTitle { margin: 0; }
+.unlink { width: 24px; height: 24px; border: none; background: transparent; border-radius: var(--radius-sm); color: var(--text-subtle); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.unlink:hover { background: var(--surface-2); color: var(--text); }
+.linkedTask { display: flex; flex-direction: column; gap: 8px; }
+.linkedHeader { display: flex; flex-direction: column; gap: 8px; }
+.linkedTitle { margin: 0; font-size: 14px; font-weight: 500; color: var(--text); }
+.linkedMeta { display: flex; gap: 6px; }
+.linkedProgress { margin: 0; font-size: 12px; color: var(--text-muted); }
+.linkPicker { display: flex; flex-direction: column; gap: 10px; }
+.linkHint { margin: 0 0 4px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.taskPicker { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow-y: auto; }
+.taskPickerItem { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text); cursor: pointer; text-align: left; }
+.taskPickerItem:hover { background: var(--surface-2); }
+.emptyPick { padding: 10px; font-size: 13px; color: var(--text-muted); text-align: center; }
+.emptyPick a { color: var(--accent); text-decoration: none; }
+.todayRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.todayValue { margin: 0; font-size: 22px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.todayLabel { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+.cycleInfo { margin: 14px 0 0; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.cycleInfo strong { color: var(--text); font-weight: 600; }
+.finishedCard { border-left: 3px solid var(--success); }
+.finishedLabel { margin: 0 0 4px; font-size: 11px; font-weight: 600; color: var(--success); letter-spacing: 0.04em; text-transform: uppercase; }
+.finishedText { margin: 0 0 12px; font-size: 14px; color: var(--text); line-height: 1.4; }
+@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } .timerCard { padding: 24px 16px; } }
+@media (max-width: 540px) { .content { padding: 16px; } .dial { width: 240px; height: 240px; } .remaining { font-size: 44px; } .controls { flex-wrap: wrap; justify-content: center; } }
