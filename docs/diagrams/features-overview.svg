@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e13" />
+      <stop offset="100%" stop-color="#14171f" />
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="100%" stop-color="#1a2e4a" />
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f3a2e" />
+      <stop offset="100%" stop-color="#163024" />
+    </linearGradient>
+    <linearGradient id="cardPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1e3f" />
+      <stop offset="100%" stop-color="#1f1830" />
+    </linearGradient>
+    <linearGradient id="cardOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f2e1e" />
+      <stop offset="100%" stop-color="#302418" />
+    </linearGradient>
+    <linearGradient id="cardPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f1e2e" />
+      <stop offset="100%" stop-color="#301824" />
+    </linearGradient>
+    <linearGradient id="cardCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a3f" />
+      <stop offset="100%" stop-color="#183030" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="580" fill="url(#bgGrad)" />
+
+  <!-- Title -->
+  <text x="480" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#e6e9ef">FocusFlow — Six Modules, One Workspace</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#9aa3b2">Each module is independent but they all read from the same local state</text>
+
+  <!-- Module 1: Dashboard -->
+  <g>
+    <rect x="60" y="110" width="260" height="160" rx="12" fill="url(#cardBlue)" stroke="#3b82f6" stroke-width="1.2" />
+    <circle cx="90" cy="142" r="14" fill="#3b82f6" opacity="0.2" />
+    <text x="90" y="148" text-anchor="middle" font-size="16" fill="#60a5fa">📊</text>
+    <text x="115" y="142" font-size="14" font-weight="600" fill="#e6e9ef">Dashboard</text>
+    <text x="115" y="160" font-size="11" fill="#9aa3b2">Your day at a glance</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="80" y="190">• Completed / open task counts</text>
+      <text x="80" y="208">• Total focus time today</text>
+      <text x="80" y="226">• Daily completion rate</text>
+      <text x="80" y="244">• Priority tasks list</text>
+      <text x="80" y="262">• Live goal progress</text>
+    </g>
+  </g>
+
+  <!-- Module 2: Tasks -->
+  <g>
+    <rect x="350" y="110" width="260" height="160" rx="12" fill="url(#cardGreen)" stroke="#22c55e" stroke-width="1.2" />
+    <circle cx="380" cy="142" r="14" fill="#22c55e" opacity="0.2" />
+    <text x="380" y="148" text-anchor="middle" font-size="16" fill="#22c55e">✓</text>
+    <text x="405" y="142" font-size="14" font-weight="600" fill="#e6e9ef">Task Manager</text>
+    <text x="405" y="160" font-size="11" fill="#9aa3b2">Plan your work</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="370" y="190">• Create / edit / delete</text>
+      <text x="370" y="208">• 5 categories</text>
+      <text x="370" y="226">• 3 priorities</text>
+      <text x="370" y="244">• Status: todo / in-progress</text>
+      <text x="370" y="262">• Search + filter</text>
+    </g>
+  </g>
+
+  <!-- Module 3: Focus Timer -->
+  <g>
+    <rect x="640" y="110" width="260" height="160" rx="12" fill="url(#cardPurple)" stroke="#a855f7" stroke-width="1.2" />
+    <circle cx="670" cy="142" r="14" fill="#a855f7" opacity="0.2" />
+    <text x="670" y="148" text-anchor="middle" font-size="16" fill="#a855f7">⏱</text>
+    <text x="695" y="142" font-size="14" font-weight="600" fill="#e6e9ef">Focus Timer</text>
+    <text x="695" y="160" font-size="11" fill="#9aa3b2">Pomodoro engine</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="660" y="190">• Focus / short / long break</text>
+      <text x="660" y="208">• Deadline-based (no drift)</text>
+      <text x="660" y="226">• Pause / resume / skip</text>
+      <text x="660" y="244">• Optional chime</text>
+      <text x="660" y="262">• Link session to task</text>
+    </g>
+  </g>
+
+  <!-- Module 4: Analytics -->
+  <g>
+    <rect x="60" y="300" width="260" height="160" rx="12" fill="url(#cardOrange)" stroke="#f59e0b" stroke-width="1.2" />
+    <circle cx="90" cy="332" r="14" fill="#f59e0b" opacity="0.2" />
+    <text x="90" y="338" text-anchor="middle" font-size="16" fill="#f59e0b">📈</text>
+    <text x="115" y="332" font-size="14" font-weight="600" fill="#e6e9ef">Analytics</text>
+    <text x="115" y="350" font-size="11" fill="#9aa3b2">Honest insights</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="80" y="380">• 7-day focus chart</text>
+      <text x="80" y="398">• Weekly breakdown table</text>
+      <text x="80" y="416">• Most productive day</text>
+      <text x="80" y="434">• All-time totals</text>
+      <text x="80" y="452">• Real data only — no fakes</text>
+    </g>
+  </g>
+
+  <!-- Module 5: Goals -->
+  <g>
+    <rect x="350" y="300" width="260" height="160" rx="12" fill="url(#cardPink)" stroke="#ec4899" stroke-width="1.2" />
+    <circle cx="380" cy="332" r="14" fill="#ec4899" opacity="0.2" />
+    <text x="380" y="338" text-anchor="middle" font-size="16" fill="#ec4899">🎯</text>
+    <text x="405" y="332" font-size="14" font-weight="600" fill="#e6e9ef">Daily Goals</text>
+    <text x="405" y="350" font-size="11" fill="#9aa3b2">Set today's target</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="370" y="380">• Target focus minutes</text>
+      <text x="370" y="398">• Target completed tasks</text>
+      <text x="370" y="416">• Live progress bars</text>
+      <text x="370" y="434">• Recent goals history</text>
+      <text x="370" y="452">• Adjustable any time</text>
+    </g>
+  </g>
+
+  <!-- Module 6: Settings -->
+  <g>
+    <rect x="640" y="300" width="260" height="160" rx="12" fill="url(#cardCyan)" stroke="#06b6d4" stroke-width="1.2" />
+    <circle cx="670" cy="332" r="14" fill="#06b6d4" opacity="0.2" />
+    <text x="670" y="338" text-anchor="middle" font-size="16" fill="#06b6d4">⚙</text>
+    <text x="695" y="332" font-size="14" font-weight="600" fill="#e6e9ef">Settings</text>
+    <text x="695" y="350" font-size="11" fill="#9aa3b2">Make it yours</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="660" y="380">• Light / dark theme</text>
+      <text x="660" y="398">• Custom durations</text>
+      <text x="660" y="416">• Auto-start toggles</text>
+      <text x="660" y="434">• Export / import backup</text>
+      <text x="660" y="452">• Erase all data</text>
+    </g>
+  </g>
+
+  <!-- Footer banner -->
+  <g>
+    <rect x="60" y="490" width="840" height="60" rx="10" fill="#0f1115" stroke="#2e3442" />
+    <text x="480" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Built with React 19 · TypeScript · Vite · Zustand · Recharts · Vitest</text>
+    <text x="480" y="535" text-anchor="middle" font-size="11" fill="#9aa3b2">No backend · No telemetry · No accounts · 100% local-first · MIT licensed</text>
+  </g>
+</svg>

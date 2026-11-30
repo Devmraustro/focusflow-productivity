@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e13" />
+      <stop offset="100%" stop-color="#14171f" />
+    </linearGradient>
+    <linearGradient id="doneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f3a2e" />
+      <stop offset="100%" stop-color="#163024" />
+    </linearGradient>
+    <linearGradient id="currentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="100%" stop-color="#1a2e4a" />
+    </linearGradient>
+    <linearGradient id="futureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1e28" />
+      <stop offset="100%" stop-color="#14171f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bgGrad)" />
+
+  <!-- Title -->
+  <text x="480" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#e6e9ef">FocusFlow — Roadmap</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#9aa3b2">Past releases and planned future work</text>
+
+  <!-- Timeline horizontal line -->
+  <line x1="80" y1="280" x2="880" y2="280" stroke="#2e3442" stroke-width="2" />
+  <line x1="80" y1="280" x2="480" y2="280" stroke="#22c55e" stroke-width="2" />
+  <line x1="480" y1="280" x2="560" y2="280" stroke="#3b82f6" stroke-width="2" />
+
+  <!-- Past: v0.1 -->
+  <g>
+    <circle cx="160" cy="280" r="8" fill="#22c55e" />
+    <rect x="100" y="160" width="160" height="100" rx="10" fill="url(#doneGrad)" stroke="#22c55e" stroke-width="1.2" />
+    <text x="180" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">v0.1.0</text>
+    <text x="180" y="203" text-anchor="middle" font-size="10" fill="#9aa3b2">Foundation</text>
+    <g font-size="10" fill="#9aa3b2">
+      <text x="115" y="225">• Project scaffold</text>
+      <text x="115" y="240">• Types + storage</text>
+      <text x="115" y="255">• Zustand stores</text>
+    </g>
+  </g>
+
+  <!-- Past: v0.5 -->
+  <g>
+    <circle cx="320" cy="280" r="8" fill="#22c55e" />
+    <rect x="260" y="160" width="160" height="100" rx="10" fill="url(#doneGrad)" stroke="#22c55e" stroke-width="1.2" />
+    <text x="340" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">v0.5.0</text>
+    <text x="340" y="203" text-anchor="middle" font-size="10" fill="#9aa3b2">UI + Features</text>
+    <g font-size="10" fill="#9aa3b2">
+      <text x="275" y="225">• All 6 features</text>
+      <text x="275" y="240">• Theme system</text>
+      <text x="275" y="255">• Backup / restore</text>
+    </g>
+  </g>
+
+  <!-- Current: v1.0 -->
+  <g>
+    <circle cx="480" cy="280" r="10" fill="#3b82f6" />
+    <circle cx="480" cy="280" r="14" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.4" />
+    <rect x="420" y="160" width="160" height="100" rx="10" fill="url(#currentGrad)" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="500" y="185" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">v1.0.0</text>
+    <text x="500" y="203" text-anchor="middle" font-size="10" fill="#60a5fa">Released</text>
+    <g font-size="10" fill="#9aa3b2">
+      <text x="435" y="225">• 60+ tests</text>
+      <text x="435" y="240">• CI workflow</text>
+      <text x="435" y="255">• Full docs</text>
+    </g>
+  </g>
+
+  <!-- Future: v1.1 -->
+  <g>
+    <circle cx="640" cy="280" r="8" fill="none" stroke="#6b7484" stroke-width="2" />
+    <rect x="580" y="310" width="160" height="100" rx="10" fill="url(#futureGrad)" stroke="#2e3442" stroke-dasharray="4 4" />
+    <text x="660" y="335" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">v1.1.0</text>
+    <text x="660" y="353" text-anchor="middle" font-size="10" fill="#9aa3b2">Planned</text>
+    <g font-size="10" fill="#9aa3b2">
+      <text x="595" y="375">• Keyboard shortcuts</text>
+      <text x="595" y="390">• i18n (AR + EN)</text>
+      <text x="595" y="405">• Tag system</text>
+    </g>
+  </g>
+
+  <!-- Future: v1.2 -->
+  <g>
+    <circle cx="800" cy="280" r="8" fill="none" stroke="#6b7484" stroke-width="2" />
+    <rect x="740" y="310" width="160" height="100" rx="10" fill="url(#futureGrad)" stroke="#2e3442" stroke-dasharray="4 4" />
+    <text x="820" y="335" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">v1.2.0</text>
+    <text x="820" y="353" text-anchor="middle" font-size="10" fill="#9aa3b2">Planned</text>
+    <g font-size="10" fill="#9aa3b2">
+      <text x="755" y="375">• E2E tests</text>
+      <text x="755" y="390">• Monthly analytics</text>
+      <text x="755" y="405">• IndexedDB backend</text>
+    </g>
+  </g>
+
+  <!-- Labels above and below -->
+  <text x="80" y="120" font-size="11" fill="#22c55e" font-weight="600" letter-spacing="1">SHIPPED</text>
+  <text x="480" y="120" font-size="11" fill="#3b82f6" font-weight="600" letter-spacing="1">CURRENT</text>
+  <text x="700" y="465" font-size="11" fill="#6b7484" font-weight="600" letter-spacing="1">PLANNED</text>
+
+  <!-- Footer -->
+  <g>
+    <rect x="80" y="450" width="380" height="60" rx="10" fill="#0f1115" stroke="#2e3442" />
+    <text x="270" y="475" text-anchor="middle" font-size="12" font-weight="600" fill="#e6e9ef">Contributions welcome</text>
+    <text x="270" y="495" text-anchor="middle" font-size="10" fill="#9aa3b2">See CONTRIBUTING.md · PRs against main</text>
+  </g>
+
+  <!-- Status legend -->
+  <g>
+    <circle cx="540" cy="475" r="5" fill="#22c55e" />
+    <text x="555" y="479" font-size="11" fill="#9aa3b2">Released</text>
+    <circle cx="640" cy="475" r="5" fill="#3b82f6" />
+    <text x="655" y="479" font-size="11" fill="#9aa3b2">Current</text>
+    <circle cx="730" cy="475" r="5" fill="none" stroke="#6b7484" stroke-width="1.5" />
+    <text x="745" y="479" font-size="11" fill="#9aa3b2">Planned</text>
+  </g>
+</svg>
