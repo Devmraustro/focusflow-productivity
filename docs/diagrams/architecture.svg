@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0c0e13" /><stop offset="100%" stop-color="#14171f" /></linearGradient>
+    <linearGradient id="uiGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3a5f" /><stop offset="100%" stop-color="#1a2e4a" /></linearGradient>
+    <linearGradient id="storeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a1e3f" /><stop offset="100%" stop-color="#1f1830" /></linearGradient>
+    <linearGradient id="storageGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1f3a2e" /><stop offset="100%" stop-color="#163024" /></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7484" /></marker>
+  </defs>
+  <rect width="960" height="540" fill="url(#bgGrad)" />
+  <text x="480" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#e6e9ef">FocusFlow — Architecture</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#9aa3b2">Local-first · No backend · All data in the browser</text>
+  <text x="40" y="135" font-size="11" fill="#6b7484" font-weight="500" letter-spacing="1.5">UI LAYER</text>
+  <text x="40" y="275" font-size="11" fill="#6b7484" font-weight="500" letter-spacing="1.5">STATE</text>
+  <text x="40" y="415" font-size="11" fill="#6b7484" font-weight="500" letter-spacing="1.5">PERSISTENCE</text>
+  <g>
+    <rect x="120" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="180" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Dashboard</text><text x="180" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">overview</text>
+    <rect x="260" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="320" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Tasks</text><text x="320" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">CRUD + filters</text>
+    <rect x="400" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="460" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Focus</text><text x="460" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">Pomodoro timer</text>
+    <rect x="540" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="600" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Analytics</text><text x="600" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">weekly chart</text>
+    <rect x="680" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="740" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Goals</text><text x="740" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">daily targets</text>
+    <rect x="820" y="100" width="120" height="50" rx="8" fill="url(#uiGrad)" stroke="#2e3442" /><text x="880" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">Settings</text><text x="880" y="142" text-anchor="middle" font-size="10" fill="#9aa3b2">theme + backup</text>
+  </g>
+  <g stroke="#6b7484" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <line x1="180" y1="150" x2="180" y2="195" /><line x1="320" y1="150" x2="320" y2="195" /><line x1="460" y1="150" x2="460" y2="195" /><line x1="600" y1="150" x2="600" y2="195" /><line x1="740" y1="150" x2="740" y2="195" /><line x1="880" y1="150" x2="880" y2="195" />
+  </g>
+  <text x="490" y="180" text-anchor="middle" font-size="10" fill="#6b7484" font-style="italic">reads + writes via hooks</text>
+  <g>
+    <rect x="120" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="180" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">taskStore</text><text x="180" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">Task[]</text>
+    <rect x="260" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="320" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">timerStore</text><text x="320" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">deadline-based</text>
+    <rect x="400" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="460" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">sessionStore</text><text x="460" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">FocusSession[]</text>
+    <rect x="540" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="600" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">goalStore</text><text x="600" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">DailyGoal[]</text>
+    <rect x="680" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="740" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">settingsStore</text><text x="740" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">Settings</text>
+    <rect x="820" y="210" width="120" height="60" rx="8" fill="url(#storeGrad)" stroke="#3a2e4f" /><text x="880" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">hooks</text><text x="880" y="250" text-anchor="middle" font-size="10" fill="#9aa3b2">useStats · useTick</text>
+  </g>
+  <g stroke="#6b7484" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <line x1="180" y1="270" x2="380" y2="335" /><line x1="320" y1="270" x2="420" y2="335" /><line x1="460" y1="270" x2="460" y2="335" /><line x1="600" y1="270" x2="500" y2="335" /><line x1="740" y1="270" x2="540" y2="335" />
+  </g>
+  <text x="490" y="305" text-anchor="middle" font-size="10" fill="#6b7484" font-style="italic">persist on every mutation</text>
+  <g>
+    <rect x="200" y="350" width="280" height="80" rx="10" fill="url(#storageGrad)" stroke="#2e4a3a" stroke-width="1.5" /><text x="340" y="378" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">services/storage.ts</text><text x="340" y="398" text-anchor="middle" font-size="11" fill="#9aa3b2">Versioned schema (focusflow:v1)</text><text x="340" y="416" text-anchor="middle" font-size="11" fill="#9aa3b2">Validation · Backup · Migration</text>
+    <rect x="560" y="350" width="280" height="80" rx="10" fill="url(#storageGrad)" stroke="#2e4a3a" stroke-width="1.5" /><text x="700" y="378" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">localStorage</text><text x="700" y="398" text-anchor="middle" font-size="11" fill="#9aa3b2">Single key · ~5 MB cap</text><text x="700" y="416" text-anchor="middle" font-size="11" fill="#9aa3b2">No network · No telemetry</text>
+  </g>
+  <g stroke="#6b7484" stroke-width="1.5" fill="none" marker-end="url(#arrow)"><line x1="480" y1="390" x2="555" y2="390" /></g>
+  <text x="480" y="490" text-anchor="middle" font-size="11" fill="#6b7484">Five Zustand stores · One localStorage key · Zero backend calls</text>
+  <text x="480" y="510" text-anchor="middle" font-size="10" fill="#4a5260">Every mutation rewrites the full state as one JSON blob — backups become a one-liner</text>
+</svg>
