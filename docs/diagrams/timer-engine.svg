@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e13" />
+      <stop offset="100%" stop-color="#14171f" />
+    </linearGradient>
+    <linearGradient id="phaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2a3f" />
+      <stop offset="100%" stop-color="#1a2535" />
+    </linearGradient>
+    <linearGradient id="recordGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1e3f" />
+      <stop offset="100%" stop-color="#1f1830" />
+    </linearGradient>
+    <linearGradient id="persistGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f3a2e" />
+      <stop offset="100%" stop-color="#163024" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#60a5fa" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bgGrad)" />
+
+  <text x="480" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#e6e9ef">FocusFlow — Timer Engine</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#9aa3b2">Why the timer never drifts, even when the tab is backgrounded</text>
+
+  <g>
+    <rect x="60" y="110" width="220" height="120" rx="10" fill="url(#phaseGrad)" stroke="#3b82f6" stroke-width="1.2" />
+    <text x="170" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">1 · start()</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="80" y="160">User clicks Start.</text>
+      <text x="80" y="180">Store snapshots:</text>
+      <text x="80" y="200" font-family="monospace" fill="#60a5fa">deadlineAt =</text>
+      <text x="80" y="216" font-family="monospace" fill="#60a5fa">  Date.now() + dur*1000</text>
+    </g>
+  </g>
+
+  <line x1="280" y1="170" x2="320" y2="170" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g>
+    <rect x="320" y="110" width="220" height="120" rx="10" fill="url(#phaseGrad)" stroke="#3b82f6" stroke-width="1.2" />
+    <text x="430" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">2 · tick() every 250ms</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="340" y="160">Recompute remaining:</text>
+      <text x="340" y="180" font-family="monospace" fill="#60a5fa">remaining =</text>
+      <text x="340" y="196" font-family="monospace" fill="#60a5fa">  max(0, ceil(</text>
+      <text x="340" y="212" font-family="monospace" fill="#60a5fa">    (deadline - now)/1000))</text>
+    </g>
+  </g>
+
+  <line x1="540" y1="170" x2="580" y2="170" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g>
+    <rect x="580" y="110" width="220" height="120" rx="10" fill="url(#phaseGrad)" stroke="#3b82f6" stroke-width="1.2" />
+    <text x="690" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">3 · Branch</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="600" y="160">If remaining &gt; 0:</text>
+      <text x="600" y="178" fill="#22c55e">→ render MM:SS</text>
+      <text x="600" y="200">If remaining = 0:</text>
+      <text x="600" y="218" fill="#f59e0b">→ record session (once)</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="320" y="270" width="220" height="140" rx="10" fill="url(#recordGrad)" stroke="#a855f7" stroke-width="1.2" />
+    <text x="430" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">4 · Record once</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="340" y="320">Guard flag:</text>
+      <text x="340" y="338" font-family="monospace" fill="#a855f7">lastRecordedActual</text>
+      <text x="340" y="358">First tick at 0 →</text>
+      <text x="340" y="376">  record FocusSession</text>
+      <text x="340" y="394">  increment task pomodoro</text>
+    </g>
+  </g>
+
+  <line x1="690" y1="230" x2="690" y2="270" stroke="#60a5fa" stroke-width="1.5" />
+  <line x1="690" y1="270" x2="540" y2="310" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g>
+    <rect x="580" y="270" width="220" height="140" rx="10" fill="url(#recordGrad)" stroke="#a855f7" stroke-width="1.2" />
+    <text x="690" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">5 · Advance mode</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="600" y="320">nextModeAfter():</text>
+      <text x="600" y="338" font-family="monospace" fill="#a855f7">focus → short-break</text>
+      <text x="600" y="354" font-family="monospace" fill="#a855f7">… ×N → long-break</text>
+      <text x="600" y="370" font-family="monospace" fill="#a855f7">long-break → focus</text>
+      <text x="600" y="394">Queue next duration.</text>
+    </g>
+  </g>
+
+  <line x1="540" y1="340" x2="500" y2="340" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g>
+    <rect x="180" y="270" width="220" height="140" rx="10" fill="url(#persistGrad)" stroke="#22c55e" stroke-width="1.2" />
+    <text x="290" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">6 · Persist</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="200" y="320">sessionStore.record()</text>
+      <text x="200" y="338">writes through to</text>
+      <text x="200" y="358" font-family="monospace" fill="#22c55e">localStorage</text>
+      <text x="200" y="378">key: focusflow:v1</text>
+      <text x="200" y="398">Survives page refresh.</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="320" y="440" width="500" height="120" rx="10" fill="url(#phaseGrad)" stroke="#3b82f6" stroke-width="1.2" />
+    <text x="570" y="465" text-anchor="middle" font-size="14" font-weight="600" fill="#e6e9ef">7 · Analytics reads real data</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="345" y="490">useStats() filters sessions by isSameLocalDay() + mode === "focus" + status === "completed"</text>
+      <text x="345" y="510">Sums actualDuration → daily focus minutes.</text>
+      <text x="345" y="530">Yesterday's sessions never leak into today.</text>
+      <text x="345" y="550">Interrupted (skipped) sessions are logged for history but excluded from focus totals.</text>
+    </g>
+  </g>
+
+  <line x1="290" y1="410" x2="430" y2="440" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g>
+    <rect x="60" y="440" width="240" height="120" rx="10" fill="#0f1115" stroke="#2e3442" stroke-dasharray="4 4" />
+    <text x="180" y="465" text-anchor="middle" font-size="12" font-weight="600" fill="#9aa3b2" letter-spacing="0.5">GUARANTEES</text>
+    <g font-size="11" fill="#9aa3b2">
+      <text x="80" y="490">✓ No drift across tab sleep</text>
+      <text x="80" y="510">✓ No double-recording</text>
+      <text x="80" y="530">✓ Accurate interrupted time</text>
+      <text x="80" y="550">✓ Survives page refresh</text>
+    </g>
+  </g>
+</svg>

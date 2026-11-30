@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e13" />
+      <stop offset="100%" stop-color="#14171f" />
+    </linearGradient>
+    <linearGradient id="inputGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f" />
+      <stop offset="100%" stop-color="#1a2e4a" />
+    </linearGradient>
+    <linearGradient id="storeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1e3f" />
+      <stop offset="100%" stop-color="#1f1830" />
+    </linearGradient>
+    <linearGradient id="outputGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f3a2e" />
+      <stop offset="100%" stop-color="#163024" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#60a5fa" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" fill="url(#bgGrad)" />
+
+  <text x="480" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#e6e9ef">FocusFlow — Data Flow</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#9aa3b2">How user input becomes analytics, all in one direction</text>
+
+  <g>
+    <text x="120" y="120" text-anchor="middle" font-size="11" fill="#6b7484" font-weight="600" letter-spacing="1.5">USER INPUTS</text>
+    <rect x="60" y="140" width="160" height="50" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="140" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">Create task</text>
+
+    <rect x="60" y="210" width="160" height="50" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="140" y="240" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">Start focus</text>
+
+    <rect x="60" y="280" width="160" height="50" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="140" y="310" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">Set daily goal</text>
+
+    <rect x="60" y="350" width="160" height="50" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="140" y="380" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">Adjust settings</text>
+  </g>
+
+  <g stroke="#60a5fa" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <line x1="220" y1="165" x2="290" y2="200" />
+    <line x1="220" y1="235" x2="290" y2="240" />
+    <line x1="220" y1="305" x2="290" y2="280" />
+    <line x1="220" y1="375" x2="290" y2="320" />
+  </g>
+
+  <g>
+    <text x="380" y="120" text-anchor="middle" font-size="11" fill="#6b7484" font-weight="600" letter-spacing="1.5">ZUSTAND STORES</text>
+    <rect x="290" y="180" width="180" height="50" rx="8" fill="url(#storeGrad)" stroke="#a855f7" />
+    <text x="380" y="210" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">taskStore.createTask</text>
+
+    <rect x="290" y="240" width="180" height="50" rx="8" fill="url(#storeGrad)" stroke="#a855f7" />
+    <text x="380" y="265" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">timerStore.tick</text>
+    <text x="380" y="280" text-anchor="middle" font-size="10" fill="#9aa3b2">records session</text>
+
+    <rect x="290" y="300" width="180" height="50" rx="8" fill="url(#storeGrad)" stroke="#a855f7" />
+    <text x="380" y="330" text-anchor="middle" font-size="12" font-weight="500" fill="#e6e9ef">goalStore.setForToday</text>
+  </g>
+
+  <g stroke="#60a5fa" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <line x1="470" y1="205" x2="540" y2="205" />
+    <line x1="470" y1="265" x2="540" y2="265" />
+    <line x1="470" y1="325" x2="540" y2="325" />
+  </g>
+
+  <g>
+    <text x="640" y="120" text-anchor="middle" font-size="11" fill="#6b7484" font-weight="600" letter-spacing="1.5">PERSIST</text>
+    <rect x="540" y="170" width="200" height="170" rx="10" fill="url(#outputGrad)" stroke="#22c55e" stroke-width="1.5" />
+    <text x="640" y="200" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e9ef">services/storage.ts</text>
+    <text x="640" y="220" text-anchor="middle" font-size="11" fill="#9aa3b2">writeState({...})</text>
+    <line x1="560" y1="240" x2="720" y2="240" stroke="#2e4a3a" />
+    <text x="640" y="262" text-anchor="middle" font-size="11" fill="#22c55e">localStorage</text>
+    <text x="640" y="278" text-anchor="middle" font-size="10" fill="#9aa3b2">"focusflow:v1"</text>
+    <text x="640" y="300" text-anchor="middle" font-size="10" fill="#9aa3b2">single JSON blob</text>
+    <text x="640" y="320" text-anchor="middle" font-size="10" fill="#9aa3b2">schema versioned</text>
+  </g>
+
+  <g stroke="#60a5fa" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="740" y1="255" x2="800" y2="255" />
+  </g>
+
+  <g>
+    <text x="860" y="120" text-anchor="middle" font-size="11" fill="#6b7484" font-weight="600" letter-spacing="1.5">UI OUTPUTS</text>
+    <rect x="800" y="160" width="120" height="40" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="860" y="185" text-anchor="middle" font-size="11" font-weight="500" fill="#e6e9ef">Dashboard</text>
+
+    <rect x="800" y="210" width="120" height="40" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="860" y="235" text-anchor="middle" font-size="11" font-weight="500" fill="#e6e9ef">Analytics</text>
+
+    <rect x="800" y="260" width="120" height="40" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="860" y="285" text-anchor="middle" font-size="11" font-weight="500" fill="#e6e9ef">Goals</text>
+
+    <rect x="800" y="310" width="120" height="40" rx="8" fill="url(#inputGrad)" stroke="#3b82f6" />
+    <text x="860" y="335" text-anchor="middle" font-size="11" font-weight="500" fill="#e6e9ef">Focus dial</text>
+  </g>
+
+  <g>
+    <rect x="60" y="410" width="840" height="50" rx="8" fill="#0f1115" stroke="#2e3442" />
+    <text x="480" y="435" text-anchor="middle" font-size="12" fill="#9aa3b2">
+      Every mutation flows: <tspan fill="#60a5fa" font-weight="600">input → store action → writeState → localStorage → next render</tspan>
+    </text>
+    <text x="480" y="452" text-anchor="middle" font-size="10" fill="#6b7484">No async, no side effects, no race conditions. The store is the single source of truth.</text>
+  </g>
+</svg>
