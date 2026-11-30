@@ -1,0 +1,9 @@
+# Default owner for everything in the repo
+*                           @Devmraustro
+
+# Order matters — last matching pattern wins
+/src/store/                 @Devmraustro
+/src/services/              @Devmraustro
+/src/features/timer/        @Devmraustro
+/tests/                     @Devmraustro
+/.github/                   @Devmraustro
