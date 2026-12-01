@@ -14,6 +14,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { TaskCard } from "@/components/TaskCard";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
+import { StreakCard } from "@/components/StreakCard";
 import { useTaskStore } from "@/store/taskStore";
 import { useTodayStats } from "@/hooks/useStats";
 import { useGoalStore } from "@/store/goalStore";
@@ -113,6 +114,7 @@ export function DashboardPage() {
         </section>
 
         <section className={styles.grid}>
+          <StreakCard />
           <Card>
             <CardHeader title="Daily goal progress" subtitle="Stay on track with today's targets" />
             <div className={styles.goalBlock}>

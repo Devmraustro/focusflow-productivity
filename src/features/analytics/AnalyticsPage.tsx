@@ -1,10 +1,21 @@
 import { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from "recharts";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  Cell,
+} from "recharts";
 import { Clock, CheckCircle2, Flame, Calendar } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Card, CardHeader } from "@/components/Card";
 import { StatCard } from "@/components/StatCard";
 import { EmptyState } from "@/components/EmptyState";
+import { Heatmap } from "@/components/Heatmap";
+import { StreakCard } from "@/components/StreakCard";
 import { useWeeklyStats } from "@/hooks/useStats";
 import { useSettingsStore } from "@/store/settingsStore";
 import { useSessionStore } from "@/store/sessionStore";
@@ -24,13 +35,20 @@ export function AnalyticsPage() {
     return keys.map((key) => {
       const date = new Date(key);
       const day = weekly.days.find((d) => d.dateKey === key);
-      return { key, label: weekdayLabel(date), minutes: day?.focusMinutes ?? 0, sessions: day?.focusSessions ?? 0, completed: day?.completedTasks ?? 0 };
+      return {
+        key,
+        label: weekdayLabel(date),
+        minutes: day?.focusMinutes ?? 0,
+        sessions: day?.focusSessions ?? 0,
+        completed: day?.completedTasks ?? 0,
+      };
     });
   }, [weekly]);
 
   const totalTasks = tasks.length;
   const completedTasksAllTime = tasks.filter((t) => t.status === "completed").length;
-  const completionRateAllTime = totalTasks > 0 ? Math.round((completedTasksAllTime / totalTasks) * 100) : 0;
+  const completionRateAllTime =
+    totalTasks > 0 ? Math.round((completedTasksAllTime / totalTasks) * 100) : 0;
   const totalFocusSessionsAllTime = sessions.filter((s) => s.mode === "focus" && s.status === "completed").length;
   const totalFocusSecondsAllTime = sessions.filter((s) => s.mode === "focus" && s.status === "completed").reduce((acc, s) => acc + s.actualDuration, 0);
   const hasData = weekly.totalFocusMinutes > 0 || weekly.totalCompletedTasks > 0;
@@ -66,7 +84,12 @@ export function AnalyticsPage() {
             <EmptyState icon={<Clock size={22} />} title="No focus sessions yet" description="Complete your first Pomodoro session and your daily focus chart will appear here." />
           )}
         </Card>
+        <Card>
+          <CardHeader title="Focus heatmap" subtitle="Your focus activity over the past year" />
+          <Heatmap sessions={sessions} weeks={52} />
+        </Card>
         <section className={styles.grid}>
+          <StreakCard />
           <Card padded={false}>
             <CardHeader title="Weekly breakdown" subtitle="Per-day focus and task totals" />
             <div className={styles.table}>
