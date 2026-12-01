@@ -14,6 +14,7 @@ function makeTask(overrides: Partial<Task> = {}): Task {
     estimatedPomodoros: 2,
     completedPomodoros: 0,
     createdAt: new Date().toISOString(),
+    subtasks: [],
     ...overrides,
   };
 }

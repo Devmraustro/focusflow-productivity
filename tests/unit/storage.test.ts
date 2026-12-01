@@ -28,9 +28,11 @@ describe("storage service", () => {
       ],
       sessions: [],
       goals: [],
+      weeklyGoals: [],
+      monthlyGoals: [],
       settings: DEFAULT_SETTINGS,
     };
-    writeState(state);
+    writeState({ ...state, weeklyGoals: [], monthlyGoals: [] } as never);
     expect(readState().tasks).toHaveLength(1);
     expect(readState().tasks[0]?.title).toBe("Read book");
   });
@@ -39,7 +41,6 @@ describe("storage service", () => {
     localStorage.setItem(STORAGE_KEYS.root, "{not json");
     const backupBefore = localStorage.getItem(`${STORAGE_KEYS.root}.backup`);
     expect(backupBefore).toBeNull();
-
     const state = readState();
     expect(state).toEqual(EMPTY_STATE);
     expect(localStorage.getItem(`${STORAGE_KEYS.root}.backup`)).toBe("{not json");

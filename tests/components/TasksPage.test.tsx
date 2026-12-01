@@ -40,8 +40,8 @@ describe("TasksPage", () => {
 
   it("filters tasks by search term", async () => {
     useTaskStore.getState().replaceAll([
-      { id: "t1", title: "Read book", category: "study", priority: "low", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString() },
-      { id: "t2", title: "Workout", category: "health", priority: "medium", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString() },
+      { id: "t1", title: "Read book", category: "study", priority: "low", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString(), subtasks: [] },
+      { id: "t2", title: "Workout", category: "health", priority: "medium", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString(), subtasks: [] },
     ]);
     const user = userEvent.setup();
     renderTasks();
@@ -54,8 +54,8 @@ describe("TasksPage", () => {
 
   it("filters by status", async () => {
     useTaskStore.getState().replaceAll([
-      { id: "t1", title: "Open thing", category: "programming", priority: "medium", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString() },
-      { id: "t2", title: "Done thing", category: "programming", priority: "medium", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: new Date().toISOString(), completedAt: new Date().toISOString() },
+      { id: "t1", title: "Open thing", category: "programming", priority: "medium", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString(), subtasks: [] },
+      { id: "t2", title: "Done thing", category: "programming", priority: "medium", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: new Date().toISOString(), completedAt: new Date().toISOString(), subtasks: [] },
     ]);
     const user = userEvent.setup();
     renderTasks();

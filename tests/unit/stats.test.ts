@@ -32,8 +32,8 @@ describe("computeDailyStats", () => {
   it("counts tasks completed today by reading their completedAt timestamp", () => {
     const dayKey = todayKey();
     const tasks: Task[] = [
-      { id: "t1", title: "Done today", category: "programming", priority: "high", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: new Date().toISOString(), completedAt: new Date().toISOString() },
-      { id: "t2", title: "Still open", category: "programming", priority: "high", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString() },
+      { id: "t1", title: "Done today", category: "programming", priority: "high", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: new Date().toISOString(), completedAt: new Date().toISOString(), subtasks: [] },
+      { id: "t2", title: "Still open", category: "programming", priority: "high", status: "todo", estimatedPomodoros: 1, completedPomodoros: 0, createdAt: new Date().toISOString(), subtasks: [] },
     ];
     const stats: DailyStats = computeDailyStats(dayKey, [], tasks);
     expect(stats.completedTasks).toBe(1);
@@ -44,7 +44,7 @@ describe("computeDailyStats", () => {
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     const tasks: Task[] = [
-      { id: "t1", title: "Done yesterday", category: "programming", priority: "high", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: yesterday.toISOString(), completedAt: yesterday.toISOString() },
+      { id: "t1", title: "Done yesterday", category: "programming", priority: "high", status: "completed", estimatedPomodoros: 1, completedPomodoros: 1, createdAt: yesterday.toISOString(), completedAt: yesterday.toISOString(), subtasks: [] },
     ];
     const stats = computeDailyStats(dayKey, [], tasks);
     expect(stats.completedTasks).toBe(0);
